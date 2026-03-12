@@ -95,6 +95,7 @@ Secure drag-and-drop upload for 5 critical document types:
 | Animations | Framer Motion |
 | AI — LLM | Google Gemini 2.5 Flash |
 | AI — Research | Tavily Search API |
+| Database | Supabase (PostgreSQL + Auth + Storage) |
 | PDF Export | jsPDF + jsPDF-AutoTable |
 | UI Components | shadcn/ui, Radix UI |
 | Notifications | Sonner (toast) |
@@ -227,7 +228,7 @@ npm install
 
 ### Environment Variables
 
-Create `.env.local` in the project root. Both keys are **optional** — without them the app uses demo data and keyword-based fallbacks:
+Create `.env.local` in the project root. Gemini and Tavily keys are **optional** — without them the app uses demo data and keyword-based fallbacks. Supabase keys are required to persist data beyond the in-memory demo store:
 
 ```env
 # Google Gemini AI — for CAM generation, sentiment analysis, AI chat
@@ -235,11 +236,17 @@ GEMINI_API_KEY=your_google_gemini_api_key
 
 # Tavily Search — for live web research on companies
 TAVILY_API_KEY=your_tavily_api_key
+
+# Supabase — database, auth and file storage
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 ```
 
 Get your keys:
 - Gemini: https://aistudio.google.com/app/apikey (free tier available)
 - Tavily: https://app.tavily.com (free tier: 1,000 searches/month)
+- Supabase: https://supabase.com/dashboard → your project → **Settings → API** (free tier available)
 
 ### Run Locally
 
@@ -275,6 +282,9 @@ Vercel is the best choice — built by the Next.js team, zero-config deployment,
 3. Add your environment variables in the Vercel dashboard → **Settings → Environment Variables**:
    - `GEMINI_API_KEY`
    - `TAVILY_API_KEY`
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
 4. Click **Deploy** — done in ~60 seconds
 
 **Option B — Vercel CLI:**
@@ -282,10 +292,13 @@ Vercel is the best choice — built by the Next.js team, zero-config deployment,
 ```bash
 npm i -g vercel
 vercel login
-vercel                        # follow the prompts
+vercel                                        # follow the prompts
 vercel env add GEMINI_API_KEY
 vercel env add TAVILY_API_KEY
-vercel --prod                 # deploy to production
+vercel env add NEXT_PUBLIC_SUPABASE_URL
+vercel env add NEXT_PUBLIC_SUPABASE_ANON_KEY
+vercel env add SUPABASE_SERVICE_ROLE_KEY
+vercel --prod                                 # deploy to production
 ```
 
 **Vercel Free Tier limits (Hobby plan):**
@@ -341,6 +354,9 @@ docker build -t intelli-credit .
 docker run -p 3000:3000 \
   -e GEMINI_API_KEY=your_key \
   -e TAVILY_API_KEY=your_key \
+  -e NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co \
+  -e NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key \
+  -e SUPABASE_SERVICE_ROLE_KEY=your_service_role_key \
   intelli-credit
 ```
 
@@ -366,5 +382,5 @@ MIT
 ---
 
 <div align="center">
-  <sub>Built with Next.js · Gemini AI · Tavily · jsPDF · Recharts · Framer Motion</sub>
+  <sub>Built with Next.js · Gemini AI · Tavily · Supabase · jsPDF · Recharts · Framer Motion</sub>
 </div>
